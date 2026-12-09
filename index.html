@@ -177,7 +177,7 @@
         <li class="step card">
           <span class="step-num mono">03</span>
           <h3>Filter before you send</h3>
-          <p>Filter on <span class="mono">email_type</span> to pick what you actually want: 10 founder addresses, 15 <span class="mono">founders@</span> boxes, 4 <span class="mono">team@</span> boxes, 47 shared inboxes, 2 with an unknown owner. Filter on <span class="mono">is_hiring</span> for the 16 companies hiring right now.</p>
+          <p>Filter on <span class="mono">email_type</span> to pick what you actually want: 11 founder addresses, 15 <span class="mono">founders@</span> boxes, 4 <span class="mono">team@</span> boxes, 47 shared inboxes, 1 with an unknown owner. Filter on <span class="mono">is_hiring</span> for the 16 companies hiring right now.</p>
           <p class="trust-note">Filter on <span class="mono">launched_at</span> if you only want the companies that shipped in the last 90 days. There are 129 of those, launched_at on or after 2026-09-09.</p>
         </li>
         <li class="step card">
@@ -265,7 +265,7 @@
         <li>Every founder on those pages is in the founders file, not just the first one: 312 people across 156 companies, 123 of them with two or more founders. Name, role and personal LinkedIn are read from YC's founders list, never inferred from an email pattern.</li>
         <li>Every LinkedIn URL is normalised to <span class="mono">linkedin.com/in/</span>. When YC gave a company page instead of a person, that URL goes into <span class="mono">company_linkedin</span> and the founder column stays empty. It is never mixed in. 139 companies have their company page filled this way.</li>
         <li>Every delivered email was checked against the domain's MX record. One address failed and was moved out of the email column into <span class="mono">email_rejected</span>, where you can still see it. The company's own site had a typo in its top-level domain.</li>
-        <li>An address is called <span class="mono">founder</span> only when its local part matches a founder listed for that company. That is how 10 of the 78 got a named owner and a LinkedIn profile next to the address. The other 68 say what they are instead of pretending.</li>
+        <li>An address is called <span class="mono">founder</span> only when its local part matches a founder listed for that company. That is how 11 of the 78 got a named owner and a LinkedIn profile next to the address. The other 67 say what they are instead of pretending.</li>
         <li>Pattern guesses exist only for companies where nothing was found. They live in <span class="mono">email_candidates</span>, are labelled <span class="mono">assumed</span>, and never appear in the email column.</li>
       </ul>
       <div class="risk-legend">
@@ -291,7 +291,7 @@
             <li>160 companies, one row each, CSV and XLSX</li>
             <li>312 founders with name, role and personal LinkedIn URL</li>
             <li>78 emails, every one MX-checked, the type labelled on the row</li>
-            <li>10 of those emails matched by name to a founder, profile included</li>
+            <li>11 of those emails matched by name to a founder, profile included</li>
             <li>139 company LinkedIn pages</li>
             <li>82 companies with three pattern suggestions, marked assumed</li>
             <li>Source URL and build date on every row</li>
@@ -434,7 +434,7 @@
 
       <details class="faq">
         <summary>Are these personal founder emails?</summary>
-        <p>Ten are. Of the 78 emails, 10 are matched by name to a founder listed for that company, 15 are <span class="mono">founders@</span> boxes, 4 are <span class="mono">team@</span> boxes, 47 are shared inboxes such as <span class="mono">support@</span> or <span class="mono">hello@</span>, and 2 have an owner we could not identify. Every row is labelled, and <span class="mono">email_owner</span> is filled only where the match is by name. We do not claim all 312 founders have a personal address, because they do not. What every founder does have is a LinkedIn profile.</p>
+        <p>Eleven are. Of the 78 emails, 11 are matched by name to a founder listed for that company, 15 are <span class="mono">founders@</span> boxes, 4 are <span class="mono">team@</span> boxes, 47 are shared inboxes such as <span class="mono">support@</span> or <span class="mono">hello@</span>, and 1 has an owner we could not identify. Every row is labelled, and <span class="mono">email_owner</span> is filled only where the match is by name. We do not claim all 312 founders have a personal address, because they do not. What every founder does have is a LinkedIn profile.</p>
       </details>
 
       <details class="faq">
