@@ -7,6 +7,10 @@
   var CONTACT = window.BATCHLIST_CONTACT || "info@ai2eo.com";
   var FORMSPREE = window.BATCHLIST_FORMSPREE || "";
   var CHECKOUT = window.BATCHLIST_CHECKOUT || "";
+  var CHECKOUT_TEAM = window.BATCHLIST_CHECKOUT_TEAM || "";
+  var PRICE = window.BATCHLIST_PRICE || 0;
+  var ANALYTICS = window.BATCHLIST_ANALYTICS || "";
+  var ANALYTICS_DOMAIN = window.BATCHLIST_ANALYTICS_DOMAIN || "";
 
   function setStatus(node, message, isError) {
     if (!node) return;
@@ -19,13 +23,58 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(value || "").trim());
   }
 
-  /* --- checkout linki: config.js doluysa sayfadaki yer tutucuyu degistir --- */
+  /* Satin alma linki yoksa buton 404'e gitmemeli. Siparisi e-postaya cevirir:
+     lead kaybolmaz, kullanici bos sayfa gormez. */
+  function mailtoOrder(kind) {
+    var subject = kind === "team"
+      ? "Batchlist team licence"
+      : "Batchlist order" + (PRICE ? " ($" + PRICE + ")" : "");
+    var body = "Hi, I would like to buy the Batchlist file"
+      + (kind === "team" ? " (team licence)." : ".")
+      + "\n\nCompany:\nName:\nBilling email:\n";
+    return "mailto:" + CONTACT
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(body);
+  }
+
+  /* --- checkout linki: config doluysa gercek link, bos ise mailto --- */
   function wireCheckout() {
-    if (!CHECKOUT) return;
-    var links = document.querySelectorAll('a[href="CHECKOUT_URL"]');
+    var links = document.querySelectorAll("a[data-checkout], a[href='CHECKOUT_URL']");
+    if (!links.length) return;
     for (var i = 0; i < links.length; i++) {
-      links[i].setAttribute("href", CHECKOUT);
+      var kind = links[i].getAttribute("data-checkout") || "";
+      var url = kind === "team" ? CHECKOUT_TEAM : CHECKOUT;
+      if (url) {
+        links[i].setAttribute("href", url);
+        links[i].setAttribute("target", "_blank");
+        links[i].setAttribute("rel", "noopener nofollow");
+        continue;
+      }
+      links[i].setAttribute("href", mailtoOrder(kind));
+      links[i].removeAttribute("target");
+      links[i].setAttribute("rel", "nofollow");
+      links[i].setAttribute("data-order-fallback", "1");
     }
+    var notes = document.querySelectorAll("[data-order-note]");
+    for (var j = 0; j < notes.length; j++) {
+      if (CHECKOUT) {
+        notes[j].hidden = true;
+      } else {
+        notes[j].hidden = false;
+      }
+    }
+  }
+
+  /* --- olcum: yalnizca config'te adres varsa ve yerelde degilse --- */
+  function wireAnalytics() {
+    if (!ANALYTICS || window.BATCHLIST_IS_LOCAL) return;
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = ANALYTICS;
+    if (ANALYTICS.indexOf("plausible") !== -1 && ANALYTICS_DOMAIN) {
+      s.setAttribute("data-domain", ANALYTICS_DOMAIN);
+    }
+    document.head.appendChild(s);
   }
 
   /* --- bildirim formu --- */
@@ -126,6 +175,7 @@
 
   function init() {
     wireCheckout();
+    wireAnalytics();
     wireNotify();
     wireReveal();
     wireYear();
