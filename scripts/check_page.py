@@ -111,8 +111,12 @@ def main():
                 if not target:
                     continue
                 links += 1
-                full = os.path.join(ROOT, target)
-                if not os.path.exists(full):
+                # Kok yol linkleri ("/privacy"): Vercel cleanUrls temiz URL
+                # servis eder, dosya karsiligi privacy.html'dir.
+                cands = [target.lstrip("/") or "index.html"]
+                if target.startswith("/") and not os.path.splitext(target)[1]:
+                    cands.append(target.lstrip("/") + ".html")
+                if not any(os.path.exists(os.path.join(ROOT, c)) for c in cands):
                     missing.append(f"{name} -> {value}")
     check("yerel baglanti hedefleri var", not missing, f"eksik={missing} toplam={links}")
 
@@ -160,7 +164,11 @@ def main():
     dead = []
     for loc in locs:
         rel = urllib.parse.urlparse(loc).path.lstrip("/") or "index.html"
-        if not os.path.exists(os.path.join(ROOT, rel)):
+        # Vercel "cleanUrls" ile /privacy gibi uzantisiz yollar da gecerli.
+        cands = [rel]
+        if not os.path.splitext(rel)[1]:
+            cands.append(rel + ".html")
+        if not any(os.path.exists(os.path.join(ROOT, c)) for c in cands):
             dead.append(loc)
     check("sitemap: her URL bir dosyaya karsilik geliyor", not dead and len(locs) >= 2, f"olu={dead} adet={len(locs)}")
 
