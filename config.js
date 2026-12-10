@@ -16,8 +16,9 @@
   /* EDIT ME: Formspree form id, ornek "https://formspree.io/f/xxxxxxx" */
   window.BATCHLIST_FORMSPREE = "";
 
-  /* EDIT ME: Gumroad urun linki, ornek "https://tachyon80.gumroad.com/l/batchlist" */
-  window.BATCHLIST_CHECKOUT = "";
+  /* Gumroad urun linki (tek takim lisansi, 47 $ lansman).
+     Bos birakilirsa buton mailto: ile acilir, sayfa 404'e gitmez. */
+  window.BATCHLIST_CHECKOUT = "https://tachyon80.gumroad.com/l/ulyqdl";
 
   /* EDIT ME: takim lisansi / ozel kesim icin ikinci link (opsiyonel).
      Bos ise buton mailto: ile acilir. */
