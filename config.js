@@ -13,8 +13,9 @@
 
   window.BATCHLIST_CONTACT = "info@ai2eo.com";
 
-  /* EDIT ME: Formspree form id, ornek "https://formspree.io/f/xxxxxxx" */
-  window.BATCHLIST_FORMSPREE = "";
+  /* Formspree formu: "sonraki batch" bildirim listesi. Bos ise form
+     mailto: ile acilir, lead kaybolmaz ama kullanici mail atmadan kayit olmaz. */
+  window.BATCHLIST_FORMSPREE = "https://formspree.io/f/xdezargp";
 
   /* Gumroad urun linki (tek takim lisansi, 47 $ lansman).
      Bos birakilirsa buton mailto: ile acilir, sayfa 404'e gitmez. */
