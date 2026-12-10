@@ -172,6 +172,36 @@ def main():
             dead.append(loc)
     check("sitemap: her URL bir dosyaya karsilik geliyor", not dead and len(locs) >= 2, f"olu={dead} adet={len(locs)}")
 
+    # 7b ------------------------------------------------- og:image gercekten var mi
+    # Bir kez kırıldı: og-batchlist.png silindi, meta etiketi 404'e bakan bir
+    # adres gosteriyordu. Artik dosya ve olculer yerelde dogrulanir.
+    og = re.search(r'<meta property="og:image" content="([^"]+)"', htmldocs["index.html"])
+    og_file = ""
+    if og:
+        rel = urllib.parse.urlparse(og.group(1)).path.lstrip("/")
+        og_file = os.path.join(ROOT, rel)
+    check("og:image dosyasi var", bool(og) and os.path.exists(og_file), og.group(1) if og else "etiket yok")
+
+    if os.path.exists(og_file):
+        import struct
+        with open(og_file, "rb") as fh:
+            head = fh.read(24)
+        real_w = real_h = 0
+        if head[:8] == b"\x89PNG\r\n\x1a\n":
+            real_w, real_h = struct.unpack(">II", head[16:24])
+        want_w = re.search(r'og:image:width" content="(\d+)"', htmldocs["index.html"])
+        want_h = re.search(r'og:image:height" content="(\d+)"', htmldocs["index.html"])
+        check(
+            "og:image olculeri etiketle ayni",
+            bool(want_w) and bool(want_h) and int(want_w.group(1)) == real_w and int(want_h.group(1)) == real_h,
+            f"dosya={real_w}x{real_h} etiket={want_w.group(1) if want_w else '?'}x{want_h.group(1) if want_h else '?'}",
+        )
+        check(
+            "og:image boyutu 1 MB altinda",
+            os.path.getsize(og_file) < 1024 * 1024,
+            f"{os.path.getsize(og_file) // 1024} KB",
+        )
+
     # 8 ----------------------------------------------------------- checkout
     buttons = re.findall(r'<a[^>]+data-checkout="([a-z]+)"[^>]*>', htmldocs["index.html"])
     check("iki odeme butonu isaretli", sorted(buttons) == ["single", "team"], f"{buttons}")
