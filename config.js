@@ -20,9 +20,9 @@
      Bos birakilirsa buton mailto: ile acilir, sayfa 404'e gitmez. */
   window.BATCHLIST_CHECKOUT = "https://tachyon80.gumroad.com/l/ulyqdl";
 
-  /* EDIT ME: takim lisansi / ozel kesim icin ikinci link (opsiyonel).
-     Bos ise buton mailto: ile acilir. */
-  window.BATCHLIST_CHECKOUT_TEAM = "";
+  /* Takim lisansi (197 $, en fazla 10 kisi) Gumroad urunu.
+     Bos birakilirsa buton mailto: ile acilir. */
+  window.BATCHLIST_CHECKOUT_TEAM = "https://tachyon80.gumroad.com/l/htqjw";
 
   /* Fiyat: sayfadaki metinle ayni olmali. verify_site.py bunu kontrol eder. */
   window.BATCHLIST_PRICE = 47;
